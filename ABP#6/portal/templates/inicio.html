@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Contacto{% endblock %}
+{% block content %}
+{% load static %}
+
+<!-- HERO / PRESENTACIÓN -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <h1>Asesoría Contable Profesional</h1>
+        <p>Brindamos soluciones contables, tributarias y administrativas para empresas, emprendedores y comunidades.</p>
+
+        <a href="{% url 'contactanos' %}" class="btn btn-outline-primary btn-lg mt-3">Solicitar Asesoría</a>
+    </div>
+</section>
+
+<!-- SECCIÓN DE SERVICIOS -->
+<section class="services container">
+    <h2 class="text-center mb-5">Nuestros Servicios</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <a href="{% url 'contabilidad' %}" class="text-decoration-none text-dark">
+                <div class="card service-card">
+                <img src="{% static 'img/ipad.jpg' %}" class="card-img-top" alt="Contabilidad">
+                    <div class="card-body">
+                    <h5 class="card-title mt-3">Contabilidad</h5>
+                    <p>Gestión contable completa, balances financieros, control de ingresos y egresos, reportes y cumplimiento normativo.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <a href="{% url 'asesoria' %}" class="text-decoration-none text-dark">
+                <div class="card service-card">
+                <img src="{% static 'img/conta.jpg' %}" class="card-img-top" alt="Asesoría Tributaria">
+                <div class="card-body">
+                    <h5 class="card-title">Asesoría Tributaria</h5>
+                    <p>Declaraciones de impuestos, planificación tributaria y cumplimiento de obligaciones fiscales.</p>
+                </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <a href="{% url 'condominios' %}" class="text-decoration-none text-dark">
+                <div class="card service-card">
+                <img src="{% static 'img/condo.jpg' %}" class="card-img-top" alt="Administración de Condominios">
+                <div class="card-body">
+                    <h5 class="card-title">Administración de Condominios</h5>
+                    <p>Gestión administrativa y financiera de comunidades, control de gastos y asesoría legal.</p>
+                </div>
+                </div>
+            </a>
+            </div>
+
+    </div>
+</section>
+
+{% endblock %}

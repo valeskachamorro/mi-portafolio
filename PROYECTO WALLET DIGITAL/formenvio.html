@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monto de envio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    <div class="card p-4 shadow">
+        <h2>Ingrese monto de transferencia</h2>
+        <p id="datoscontacto"></p>
+        <br> <!--Aca comienza el formulario para que el cliente ingrese el monto que desea envia-->
+        <form id="formenvio">
+            <input type="number" id="montoenvio" class="form-control mb-3"
+                placeholder="Ingrese el monto sin puntos ni guion">
+            <br>
+            <!--Aca se encuentra el boton para para realizar el envio de dinero-->
+            <button type="submit" class="btn btn-outline-success btn-lg w-100">Enviar</button>
+        </form>
+        <!--Aca se encuentra el boton que envia directamente al menu-->
+        <a href="menu.html" class="text-center">Volver al menu</a>
+        <!--Esta parte es utilizada para mostrar dentro del contenedor el mensaje de alerta--->
+        <div id="envio"></div>
+    </div>
+
+    <!--Aca estan los link para tener comunicacion con las funcionalidades de JavaScript y Jquery-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        //Aca comienzas las funcionalidades de JavaScript// 
+        $(document).ready(function () {
+            //Aca lee los contactos desde el repositorio local//
+            const contacto = JSON.parse(localStorage.getItem("contactoseleccionado"));
+            //Aca confirma si se ha seleccionado un contacto, en caso que no se seleccione arroja un mensaje//
+            if (!contacto) {
+                alert("No hay contacto seleccionado");
+                window.location.href = "sendmoney.html";
+            }
+
+            $("#datoscontacto").html(`
+    <strong>${contacto.nombre}</strong><br>
+    CBU: ${contacto.cbu}<br>
+    Alias: ${contacto.alias}<br>
+    Banco: ${contacto.banco}`);
+            //Esta funcion es del boton de envio//
+            $("#formenvio").on("submit", function (e) {
+                e.preventDefault();
+                //En esta funcion lee el saldo desde el repositorio//
+                const monto = Number($("#montoenvio").val());
+                let saldoActual = Number(localStorage.getItem("saldo")) || 0;
+                //Aca compara si el monto es menor a cero, si es asi, indica la alerta "Ingrese un monto valido"//
+                if (monto <= 0 || isNaN(monto)) {
+                    mostrarError("Ingrese un monto válido");
+                    return;
+                }
+                //Aca compara si el monto si el monto es mayor al saldo, si es asi, indica la alerta "Saldo insuficiente"//
+                if (monto > saldoActual) {
+                    mostrarError("Saldo insuficiente");
+                    return;
+                }
+                //Esta funcion toma el saldo actual y le resta el monto ingresado por el cliente//
+                saldoActual -= monto;
+                localStorage.setItem("saldo", saldoActual);
+                //Este funcion toma el movimiento realizado (deposito) y lo guarda en un repositorio local que contiene el historial de transacciones//
+                let historial = JSON.parse(localStorage.getItem("historia")) || [];
+
+                historial.push({
+                    tipo: "envio",
+                    monto: monto,
+                    destinatario: contacto.nombre
+                });
+
+                localStorage.setItem("historia", JSON.stringify(historial));
+                //En esta parte se muetra el mensaje de confirmación//
+                mostraralerta()
+                //Esta funcion permite eliminar el contacto seleccionado//
+                localStorage.removeItem("contactoseleccionado");
+                $("#montoenvio").val("");
+
+                setTimeout(() => {
+                    window.location.href = "sendmoney.html";
+                }, 2000);
+            });
+            //Esta funcion corresponde a la alerta que muestra la confirmacion del envio//
+            function mostraralerta() {
+                $('#envio').html(`<div class="alert alert-success w-100" role="alert">
+        <h4 class="alert-heading">Transferencia realizada con Exito!</h4></div>`);
+            }
+        })
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Contactos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body> <!--Aca comienza el formulario para que el cliente ingrese los datos del nuevo contacto-->
+    <form id="formContacto" class="card p-4 shadow">
+        <h3 class="text-center">Ingrese los datos del nuevo contacto</h3>
+        <br>
+        <div class="mb-3">
+            <label class="form-label">Nombre y Apellido</label>
+            <input type="text" class="form-control" id="nombreIngresado">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Número de CBU</label>
+            <input type="number" class="form-control" id="cbuIngresado" placeholder="Ingrese 10 digitos">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Alias</label>
+            <input type="text" class="form-control" id="aliasIngresado">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nombre del Banco</label>
+            <input type="text" class="form-control" id="bancoIngresado">
+        </div>
+        <!--Aca se encuentra el boton para agregar el nuevo contacto-->
+        <button type="submit" class="btn btn-outline-info">Agregar nuevo
+            contacto</button>
+        <!--Aca esta el boton cancelar, el que envia de forma directa a la pantalla de envio-->
+        <a href="sendmoney.html" class="text-center">Cancelar</a>
+        <!--Esta parte es utilizada para mostrar dentro del formulario el mensaje de alerta--->
+        <div id="campos"></div>
+        <div id="digitos"></div>
+        <div id="agregado"></div>
+    </form>
+
+    <!--Aca estan los link para tener comunicacion con las funcionalidades de JavaScript (index.js) y Jquery-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="index.js"></script>
+
+    <script>
+        //Aca comienzas las funcionalidades de JavaScript//    
+        $(document).ready(function () {
+            //Esta funcionalidad es del boton para agregar contacto//
+            $("#formContacto").submit(function (e) {
+                e.preventDefault();
+                //Se plantean las constantes//
+                const nombre = $("#nombreIngresado").val().trim();
+                const cbu = $("#cbuIngresado").val().trim();
+                const alias = $("#aliasIngresado").val().trim();
+                const banco = $("#bancoIngresado").val().trim();
+                //Revisa que esten ingresados todos los campos, de lo contrario da error y no continua//
+                if (nombre === "" || cbu === "" || alias === "" || banco === "") {
+                    mostraralerta1();
+                    return;
+                }
+                //Revisa que el campo CBU contenga 10 digitos, de lo contario entrega un mensaje y no continua//
+                if (!/^\d{10}$/.test(cbu)) {
+                    mostraralerta2();
+                    return;
+                }
+                //Guarda los contactos en el repositorio local de contactos//
+                let contactos = JSON.parse(localStorage.getItem("contactos")) || [];
+
+                contactos.push({ nombre, cbu, alias, banco });
+
+                localStorage.setItem("contactos", JSON.stringify(contactos));
+
+                mostraralerta3() //alerta de confirmacion//
+                this.reset();
+            });
+
+        });
+        //Esta funcion permite mostrar la alerta cuando no se completan los campos del formulario//
+        function mostraralerta1() {
+            $('#campos').html(`<div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Todos los campos son obligatorios</h4></div>`);
+            setTimeout2(function () {
+                window.location.href = 'formcontacto.html';
+            }, 2000);
+        }
+        //Esta funcion permite mostrar la alerta cuando no hay 10 digitos en el campo CBU//
+        function mostraralerta2() {
+            $('#digitos').html(`<div class="alert alert-warning" role="alert">
+        <h4 class="alert-heading">El campo CBU debe tener 10 digitos</h4></div>`);
+            setTimeout(function () {
+                window.location.href = 'formcontacto.html';
+            }, 2000);
+        }
+        //Esta funcion permite mostrar la alerta de confirmacion cuando un contacto es grabado con exito y redirige a la pantalla de envio//
+        function mostraralerta3() {
+            $('#agregado').html(`<div class="alert alert-info" role="alert">
+        <h4 class="alert-heading">Contacto Agregado con Exito!</h4></div>`);
+            setTimeout(function () {
+                window.location.href = 'sendmoney.html';
+            }, 2000);
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>

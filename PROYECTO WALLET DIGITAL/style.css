@@ -1,0 +1,127 @@
+body {
+    background-color: #eafaf1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #1e8449;
+    text-align: end;
+    margin-bottom: 25px;
+}
+
+h2,
+h3 {
+    color: #1e8449;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#saldoActual {
+    font-weight: bold;
+    color: #175f35;
+}
+
+label {
+    color: #1e8449;
+    font-weight: 600;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d5f5e3;
+    border-radius: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2ecc71;
+    box-shadow: 0 0 5px rgba(46, 204, 113, 0.4);
+}
+
+.list-group-item {
+    background-color: #f4f6f6;
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 12px;
+}
+
+.list-group-item.active {
+    background-color: #d5f5e3;
+    color: #1e8449;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #1e8449;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .card {
+        margin: 15px;
+    }
+}
+
+button,
+.btn {
+    background-color: #2ecc71;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #27ae60;
+}
+
+#sugerencias {
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sugerencia {
+    cursor: pointer;
+}
+
+.sugerencia:hover {
+    background-color: #d5f5e3;
+}

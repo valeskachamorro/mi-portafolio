@@ -1,0 +1,56 @@
+from clientes import ClienteCorporativo, ClientePremium, ClienteRegular   #desde el archivo clientes se importan los tipos de clientes
+import json
+
+ARCHIVO_JSON = "Gestion_de_Clientes/datos.json"
+
+#-------------Realizar carga de clientes desde JSON------------------
+def cargar_clientes():
+    clientes = []   
+
+    try:
+        with open(ARCHIVO_JSON, "r", encoding="utf-8") as archivo:  #se abre el archivo json y se lee
+            datos = json.load(archivo)
+
+            for c in datos:                             #se rrecorre el archivo para extraer la informacion
+                if c["tipo_cliente"] == "Corporativo":
+                    cliente = ClienteCorporativo(
+                        c["nombre"], c["apellido"],
+                        int(c["telefono"]),         #se asegura que el campo tenga un numero entero
+                        c["direccion"], c["email"]
+                    )
+                elif c["tipo_cliente"] == "Premium":
+                    cliente = ClientePremium(
+                        c["nombre"], c["apellido"],
+                        int(c["telefono"]),
+                        c["direccion"], c["email"]
+                    )
+                else:
+                    cliente = ClienteRegular(
+                        c["nombre"], c["apellido"],
+                        int(c["telefono"]),
+                        c["direccion"], c["email"]
+                    )
+
+                clientes.append(cliente)
+
+    except FileNotFoundError:
+        return []
+
+    return clientes   
+    
+#---------- Guardar clientes en JSON-----------------
+def guardar_en_json(clientes):
+    datos = []
+
+    for c in clientes:
+        datos.append({
+            "tipo_cliente": c.tipo(),  # manteniendo los atributos de cliente(tipo,nombre,etc), se guarda cada registro son su dato
+            "nombre": c.nombre,
+            "apellido": c.apellido,
+            "telefono": c.telefono,
+            "direccion": c.direccion,
+            "email": c.email
+        })
+
+    with open(ARCHIVO_JSON, "w", encoding="utf-8") as archivo:
+        json.dump(datos, archivo, indent=4, ensure_ascii=False)

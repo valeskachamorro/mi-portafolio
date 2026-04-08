@@ -1,0 +1,34 @@
+[
+    {
+        "tipo_cliente": "Regular",
+        "nombre": "Maria",
+        "apellido": "Nuñez",
+        "telefono": 56987123695,
+        "direccion": "los pinos 456",
+        "email": "maria@chile.cl"
+    },
+    {
+        "tipo_cliente": "Premium",
+        "nombre": "Luis",
+        "apellido": "Soto",
+        "telefono": 5697841257,
+        "direccion": "los alerces123",
+        "email": "luis@chile.cl"
+    },
+    {
+        "tipo_cliente": "Corporativo",
+        "nombre": "Felipe",
+        "apellido": "Perez",
+        "telefono": 56987452163,
+        "direccion": "Los boldos 123",
+        "email": "felipe@chile.cl"
+    },
+    {
+        "tipo_cliente": "Premium",
+        "nombre": "Diego",
+        "apellido": "Torres",
+        "telefono": 5697841256,
+        "direccion": "calle falsa 123",
+        "email": "diego@chile.cl"
+    }
+]

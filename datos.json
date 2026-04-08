@@ -1,0 +1,62 @@
+import json  #se necesita para leer el archivo json
+# Se crea la Clase base que contiene los atributos y metodos para las subclases
+class Cliente:
+    def __init__(self, nombre, apellido, telefono, direccion, email):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.telefono = telefono
+        self.direccion = direccion
+        self.email = email
+    #metodo que permite mostrar la informacion de los clientes
+    def mostrar_info(self):
+        return f"{self.nombre} {self.apellido} - {self.email}"
+    
+    def tipo(self):
+        return "Desconocido"
+    
+#se crean las subclases segun el tipo de cliente
+class ClienteCorporativo(Cliente):
+    def tipo(self):
+        return "Corporativo"
+class ClientePremium(Cliente):
+    def tipo(self):
+        return "Premium"
+class ClienteRegular(Cliente):
+    def tipo(self):
+        return "Regular"
+
+#CARGAR CLIENTES DESDE JSON
+ruta_archivo = f"Gestion_de_Clientes/datos.json" #se crea la variable para hacer mas limpio el codigo y de mas facil mantencion
+def cargar_clientes(ruta_archivo):
+    clientes = []
+#con with se abre el archivo en modo lectura, usando "utf-8" se asegura que las tildes y ñ se lean correctamente
+    with open(ruta_archivo, "r", encoding="utf-8") as archivo:
+        datos = json.load(archivo)  #convierte el archivo JSON en estructura Python, o sea diccionario
+
+        for c in datos:     #este for recorre el listado
+            if c["tipo_cliente"] == "Corporativo":   #segun el tipo_cliente identificado crea el cliente
+                cliente = ClienteCorporativo(
+                    c["nombre"], c["apellido"], c["telefono"],
+                    c["direccion"], c["email"]
+                )
+            elif c["tipo_cliente"] == "Premium":
+                cliente = ClientePremium(
+                    c["nombre"], c["apellido"], c["telefono"],
+                    c["direccion"], c["email"]
+                )
+            else:
+                cliente = ClienteRegular(
+                    c["nombre"], c["apellido"], c["telefono"],
+                    c["direccion"], c["email"]
+                )
+
+            clientes.append(cliente)  #agrega o guarda el objeto cliente en la lista
+
+    return clientes #devuelve la lista de clientes
+
+#se ejecuta lo anterior
+clientes = cargar_clientes(ruta_archivo)
+#muestra la informacion de los clientes
+for cliente in clientes:
+    print("\nLos datos del cliente son : ")
+    print(cliente.tipo(), "-", cliente.mostrar_info())

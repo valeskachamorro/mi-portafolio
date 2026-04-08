@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Contacto{% endblock %}
+{% block content %}
+<div class="contact-container">
+    <h1>Contáctate con nosotros</h1>
+    <h3 style="color: #444;" "font-size: 10px;">Ingrese su nombre, correo electrónico y consulta</h3>
+
+    <form method = "POST">
+        {% csrf_token %}
+        {{form.as_p}}
+            <button type="submit" class="btn btn-primary w-100">Enviar</button> <!--mandar a base de datos-->
+    </form>
+    <br>
+    <a href="{% url 'inicio' %}">Volver al Inicio</a>
+
+</div>
+{% endblock %}
